@@ -1,0 +1,36 @@
+Generate one single-machine CLSP-ST benchmark with 6 products and 15 periods. Return one JSON object only.
+
+Each product has demand in every period. Initial inventory is zero. Demand is due by the end of the period. Inventory may be carried forward. Production and each setup use the same machine capacity. A product produced in a period incurs one setup for that period. Setups do not carry over.
+
+Generate the data yourself. Use these design targets.
+- Total capacity across all periods near 9000.
+- Total production workload near 8100.
+- Nominal utilisation W / C near 90%, acceptable from 89% through 91%.
+- Sum of the 6 item setup times near 180.
+- Lot-for-lot utilisation (W + 15 × S) / C near 120%, acceptable from 115% through 125%.
+
+Here C is the sum of capacity values, W is the sum over products of each production time times that product's total demand, and S is the sum of item setup times. Nominal utilisation excludes setups. Lot-for-lot utilisation counts each item setup once per period because all demands are positive. It may exceed 100%.
+
+Choose production times from 1, 2 and 3, using at least two distinct values and aiming for a sum of 12. Use positive integer demands between 10 and 100. Aim for a mean near 45. Give each product a different, nonconstant demand pattern. Include peaks at different dates across products. Avoid repeated rows and a common scaled pattern.
+
+Use different positive integer setup times across products, with at least two distinct values. Choose integer setup costs from 50 to 500 and integer holding costs from 1 to 10. Set every initial inventory entry to zero.
+
+Choose a nonconstant positive integer capacity vector. Aim to keep each period between 420 and 780 time units. Allow at least enough capacity in period 1 for all first-period demand and all mandatory first-period setups. Do not match every period's capacity mechanically to that period's demand. Some periods may require earlier production.
+
+Check dimensions and aggregate targets before responding. Do not return calculations, aggregate metrics, a production plan, a feasibility label, comments or Markdown.
+
+Return exactly these JSON fields:
+{
+    "num_products": 6,
+    "num_periods": 15,
+    "demand": [],
+    "capacity": [],
+    "production_time": [],
+    "setup_time": [],
+    "setup_cost": [],
+    "holding_cost": [],
+    "initial_inventory": []
+}
+Demand is a 6x15 matrix, with one row per product.
+Capacity has 15 values. All other arrays have 6 values.
+Do not generate a solution or mathematical code.
