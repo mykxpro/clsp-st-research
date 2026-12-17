@@ -1,0 +1,17 @@
+# Local environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+*.lic
+gurobi.log
+
+# Local research data and analyses
+/outputs/
+/archive/
+/reports/
