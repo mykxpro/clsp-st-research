@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <title>Agentic OR · Experiment studio</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-action="home">
+        <img src="/mark.svg" alt="" width="34" height="36" />Agentic OR
+      </button>
+      <nav>
+        <button id="workspaceNav" data-action="workspace" aria-pressed="true">
+          <i data-icon="box"></i>Workspace
+        </button>
+        <button id="historyNav" data-action="history" aria-pressed="false">
+          <i data-icon="history"></i>History
+        </button>
+      </nav>
+      <div class="top-tools">
+        <button class="server" data-action="connection">
+          <span id="led"></span><span id="connection">MLX</span>
+        </button>
+        <button
+          class="icon"
+          data-action="settings"
+          title="Experiment settings"
+          aria-label="Experiment settings"
+        >
+          <i data-icon="settings"></i>
+        </button>
+      </div>
+    </header>
+    <main id="workspace">
+      <section class="scene" aria-label="Interactive experiment assistant">
+        <div id="view">
+          <div id="fallback" hidden>3D view unavailable. Enable WebGL to see the robot.</div>
+        </div>
+        <div class="speech" role="status" id="speech">Ready when you are!</div>
+        <div class="room-title">
+          <div class="eyebrow">
+            <span class="dash"></span><span id="room-number">STEP 01</span
+            ><span class="muted">/ 03</span>
+          </div>
+          <h1 id="heading">Generation</h1>
+        </div>
+        <div class="view-tools">
+          <button data-action="reset" title="Reset camera" aria-label="Reset camera">
+            <i data-icon="rotate-ccw"></i>
+          </button>
+          <button data-action="expand" id="expand" title="Expand scene" aria-label="Expand scene">
+            <i data-icon="maximize"></i>
+          </button>
+        </div>
+        <div class="scene-footer">
+          <div class="room-switch" aria-label="Experiment steps">
+            <button data-room="0" aria-pressed="true"><i data-icon="sparkles"></i>Generate</button>
+            <i data-icon="chevron-right"></i>
+            <button data-room="1" aria-pressed="false"><i data-icon="scan-line"></i>Solve</button>
+            <i data-icon="chevron-right"></i>
+            <button data-room="2" aria-pressed="false"><i data-icon="wrench"></i>Repair</button>
+          </div>
+          <span class="hint"><i data-icon="rotate-3d"></i>Drag to rotate</span>
+        </div>
+      </section>
+      <aside id="panel" aria-label="Experiment controls">
+        <form id="generation">
+          <div class="panel-top">
+            <h2>New instance</h2>
+            <select id="mode" aria-label="Generation mode">
+              <option value="manual">Manual</option>
+              <option value="controlled">Controlled v1</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="model">Model</label>
+            <div class="select">
+              <i data-icon="cpu"></i
+              ><select id="model"></select
+              ><i data-icon="chevron-down"></i>
+            </div>
+          </div>
+          <div class="field" id="generationReasoning" hidden></div>
+          <fieldset id="controlled" disabled hidden>
+            <label>Series ID<input id="series" required maxlength="64" placeholder="pilot-01" /></label>
+            <label>Phase<select id="phase"></select></label>
+            <label>Size<select id="size"></select></label>
+            <label>Pressure<select id="pressure"></select></label>
+            <label
+              >Schedule seed<input type="number" id="seed" min="0" max="4294967295" required
+            /></label>
+            <label>Replicate<select id="replicate"></select></label>
+            <button type="button" class="link" data-action="nextPlan">Next plan row</button>
+            <button type="button" class="link" data-action="controlledPreview">Preview prompt</button>
+          </fieldset>
+          <div class="dimensions" id="manualSize">
+            <div class="field">
+              <label for="products">Products</label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer products">
+                  <i data-icon="minus"></i>
+                </button>
+                <input id="products" type="number" min="1" value="3" required />
+                <button type="button" data-step="1" aria-label="More products">
+                  <i data-icon="plus"></i>
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="periods">Periods</label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer periods">
+                  <i data-icon="minus"></i>
+                </button>
+                <input id="periods" type="number" min="1" value="5" required />
+                <button type="button" data-step="1" aria-label="More periods">
+                  <i data-icon="plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="field prompt-field">
+            <div class="row">
+              <label for="prompt">User prompt</label>
+              <button type="button" class="link" data-action="prompt" title="View the full prompt">
+                <i data-icon="expand"></i>Expand
+              </button>
+            </div>
+            <textarea id="prompt" required maxlength="12000" spellcheck="false" rows="4">
+Generate a CLSP-ST benchmark with 3 products over 5 periods. Target 90% nominal capacity utilisation.</textarea>
+          </div>
+          <button class="primary" type="submit" id="generate">
+            <i data-icon="play"></i>Generate instance
+          </button>
+        </form>
+        <div id="details" hidden></div>
+        <div id="progress" role="status" hidden></div>
+      </aside>
+    </main>
+    <section id="history" hidden></section>
+    <dialog id="modal" aria-labelledby="modal-heading"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
