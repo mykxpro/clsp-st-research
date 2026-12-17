@@ -207,6 +207,7 @@ class Runner:
         self.lock = threading.Lock()
         self.pool = ThreadPoolExecutor(max_workers=1)
         self.job = {"running": False}
+        self.research_busy = False
 
     def snapshot(self):
         with self.lock:
@@ -218,7 +219,7 @@ class Runner:
 
     def start(self, data):
         with self.lock:
-            if self.job["running"]:
+            if self.job["running"] or self.research_busy:
                 raise RuntimeError("An experiment is already running.")
             self.job = {
                 "id": uuid4().hex,
@@ -229,6 +230,21 @@ class Runner:
             }
             self.pool.submit(self._run, data)
             return self.job.copy()
+
+    def research(self, data):
+        from clsp.pilot03.api import web
+
+        if data.get("action") == "view":
+            return web(data)
+        with self.lock:
+            if self.job["running"] or self.research_busy:
+                raise RuntimeError("An experiment is already running.")
+            self.research_busy = True
+        try:
+            return web(data)
+        finally:
+            with self.lock:
+                self.research_busy = False
 
     def _run(self, data):
         try:
@@ -305,6 +321,12 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise TypeError("Expected a JSON object.")
+            if self.path == "/api/pilot03":
+                try:
+                    result = self.server.runner.research(data)
+                except Exception as error:
+                    return self.reply({"error": str(error)}, status=409)
+                return self.reply(result)
             if self.path == "/api/prompt":
                 return self.reply({"prompt": generation_prompt(**generation_options(data))})
             if self.path == "/api/next":

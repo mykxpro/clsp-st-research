@@ -2,6 +2,14 @@
 
 Use [the notebook](clsp_st_experiments.ipynb) to generate capacitated lot-sizing instances with a local language model, solve them with Gurobi and test capacity-only repairs. The notebook and the command-line scripts use the same Python functions.
 
+## Pilot 03 · Paired repair
+
+Open the [study guide](docs/pilot03.md) for the opt-in workflow. The [historical repair plan](docs/pilot03-historical.json) has seven cases and 21 branches. The separate [generation pilot](docs/pilot03-generation.json) has 18 requests. After the pilot, freeze one size for the formal study. Its default is **50 independent replications per user prompt, 150 generation requests in 50 randomised blocks**. Only formal schedules accept `--replications`.
+
+Run `.venv/bin/python -B -m clsp.pilot03 plan --kind pilot` for a read-only preview. In Studio, open [pilot results](http://127.0.0.1:8765/pilot03.html?kind=pilot) or the [formal design preview](http://127.0.0.1:8765/pilot03.html?kind=formal) after restarting the local server. **Load plan** previews a design. The first formal generation requires explicit confirmation and sends one request. In the notebook run only the final Pilot 03 section. These tools share the same study files under `research_runs/`. No study starts on page load or preview.
+
+See the [Pilot 03 evaluation](docs/pilot03-review.md) for the recorded pilot outcomes. The public repository includes schedules and summary results. Studio reads only local data. On a fresh clone, start with the generation or formal preview. Replaying historical cases requires the original private `outputs/` files and matching history.
+
 ## Controlled v1 generation
 
 **Manual** remains the free-form baseline. Leave the mode unchanged to use the usual 3 × 5 defaults or to edit dimensions and the brief. The manual draft stays in the browser when you change modes. Historical requests never receive an inferred pressure label.

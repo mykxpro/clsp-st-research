@@ -1159,3 +1159,7 @@ dialog summary {
     font-size: 19px;
   }
 }
+
+nav .research-link {color:var(--accent);font-weight:600}
+@media (max-width:760px){nav .research-link{font-size:0;gap:0;min-width:30px}}
+@media (max-width:420px){header .brand{font-size:0;gap:0}}

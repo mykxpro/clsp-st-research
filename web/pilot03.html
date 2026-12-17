@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/mark.svg" />
+    <title>Research runs · Agentic OR</title>
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/pilot03.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="/mark.svg" width="32" alt="" /> Agentic OR</a
+      >
+      <a href="/">← Workspace</a>
+    </header>
+    <main id="lab">
+      <div class="eyebrow">CLSP-ST &nbsp; / &nbsp; Pilot 03</div>
+      <div class="spread">
+        <h1>Research runs</h1>
+        <p id="model">
+          GPT-OSS 20B · Low reasoning<br />8,192 generation tokens · 24,576
+          repair tokens
+        </p>
+      </div>
+      <form class="panel controls" id="settings">
+        <label
+          >Study<select id="kind">
+            <option value="historical">Historical repairs</option>
+            <option value="pilot">Generation pilot</option>
+            <option value="formal">Formal experiment</option>
+          </select></label
+        >
+        <label
+          >Study ID<input
+            id="study"
+            value="p03-history"
+            required
+            pattern="[a-z0-9][a-z0-9_\-]{0,62}"
+            maxlength="63"
+        /></label>
+        <label
+          >Schedule seed<input
+            type="number"
+            id="seed"
+            value="20261217"
+            min="0"
+            max="4294967295"
+            required
+        /></label>
+        <label id="sizeField" hidden
+          >Products × periods<select id="size">
+            <option value="3x5">3 × 5</option>
+            <option value="6x15">6 × 15</option>
+          </select></label
+        >
+        <label id="repField" hidden
+          >Calls per prompt<input
+            type="number"
+            min="1"
+            step="1"
+            id="reps"
+            value="50"
+        /></label>
+        <button class="secondary" id="load">Load plan</button>
+        <p id="design" hidden></p>
+      </form>
+      <p id="notice" role="status"></p>
+      <div id="content" hidden>
+        <div class="spread">
+          <div class="switcher">
+            <button id="resultsTab" aria-controls="results">Results</button>
+            <button id="workTab" aria-controls="work">Case workspace</button>
+          </div>
+          <div class="shortcuts">
+            <button id="export" hidden>Export CSVs</button>
+            <button id="resume" class="secondary" hidden></button>
+          </div>
+        </div>
+        <section id="results">
+          <div class="panel">
+            <div class="spread">
+              <h2 id="heading"></h2>
+              <span class="chip" id="progressLabel"></span>
+            </div>
+            <progress id="progress03" aria-label="Study progress"></progress>
+            <div id="metrics"></div>
+            <p id="readout"></p>
+          </div>
+          <section id="generation" class="panel">
+            <h2 id="groupTitle">Generation by size</h2>
+            <div id="bars"></div>
+            <div class="legend">
+              <span>Feasible</span><span>Infeasible</span
+              ><span>Generation failed</span><span>Pending or unstarted</span>
+            </div>
+            <div class="results">
+              <table id="overview" aria-label="Generation outcomes"></table>
+            </div>
+            <p>
+              Valid means structurally valid. In band means 89–91% nominal
+              utilisation. Joint means both feasible and in band. P1 short
+              counts first-period shortages.
+            </p>
+          </section>
+          <section id="repairs" class="panel">
+            <h2>Repair comparison</h2>
+            <div class="results">
+              <table id="comparison" aria-label="Repair outcomes"></table>
+            </div>
+            <p>
+              Recovered means Gurobi verified feasibility within three calls.
+              Joint also requires 89–91% utilisation and unchanged fixed data.
+              Mean deviation uses feasible repairs only.
+            </p>
+            <details>
+              <summary>Paired comparisons · distinct originals</summary>
+              <div class="results">
+                <table id="pairs" aria-label="Paired comparisons"></table>
+              </div>
+              <p id="inference"></p>
+            </details>
+          </section>
+          <section class="panel">
+            <div class="spread">
+              <h2>Case log</h2>
+              <select aria-label="Filter cases" id="filter">
+                <option value="all">All cases</option>
+                <option value="needs_work">Needs attention</option>
+                <option value="infeasible">Infeasible originals</option>
+                <option value="feasible">Feasible originals</option>
+                <option value="failed">Generation failed</option>
+                <option value="unstarted">Unstarted</option>
+              </select>
+            </div>
+            <div class="results" id="log">
+              <table id="cases" aria-label="Case log"></table>
+            </div>
+            <p>
+              Open a case to inspect its prompt, capacities and attempt history.
+            </p>
+          </section>
+          <details class="panel">
+            <summary>Full statistics · JSON</summary>
+            <pre id="summary"></pre>
+          </details>
+        </section>
+        <section id="work" class="panel" hidden>
+          <div class="controls">
+            <label>Case<select id="case"></select></label>
+            <label id="armField"
+              >Feedback<select id="arm">
+                <option value="A">A · Basic</option>
+                <option value="B">B · Raw IIS</option>
+                <option value="C">C · Enhanced</option>
+              </select></label
+            >
+            <button id="next" class="secondary">Next unstarted</button>
+          </div>
+          <h2 id="title"></h2>
+          <p id="info"></p>
+          <div id="arms"></div>
+          <p id="guidance"></p>
+          <div class="buttons">
+            <button id="generate03" class="primary">Generate once</button>
+            <button id="solve03" class="primary">Solve original</button>
+            <button id="repair03" class="primary">Repair once</button>
+            <button id="oracle" class="secondary">
+              Compute offline reference
+            </button>
+          </div>
+          <div id="past" hidden>
+            <h3>Repair attempts</h3>
+            <div class="results">
+              <table id="attempts" aria-label="Repair attempts"></table>
+            </div>
+          </div>
+          <details>
+            <summary id="previewLabel">Preview</summary>
+            <pre id="preview"></pre>
+          </details>
+        </section>
+      </div>
+      <dialog id="confirm">
+        <h2>Start formal experiment?</h2>
+        <p id="review"></p>
+        <p>
+          This saves the design and sends one live generation request to MLX.
+          Size, seed, prompts and replication count are fixed for this study ID.
+          Failed requests keep their slot.
+        </p>
+        <form method="dialog" class="buttons">
+          <button value="cancel" class="secondary" autofocus>
+            Keep previewing
+          </button>
+          <button value="start" class="primary">Start and generate once</button>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="/pilot03.js"></script>
+  </body>
+</html>

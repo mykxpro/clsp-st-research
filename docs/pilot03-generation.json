@@ -1,0 +1,220 @@
+{
+  "study": "p03-generation",
+  "kind": "pilot",
+  "seed": 20261217,
+  "size": null,
+  "replications": 3,
+  "version": "pilot-03.1",
+  "slots": [
+    {
+      "case": "g001",
+      "label": "G-B",
+      "replicate": 1,
+      "products": 6,
+      "periods": 15,
+      "sha256": "f8383879e11d364a2ea66019c30b2f3436c1f24add66aabea993844989bea26d",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g002",
+      "label": "G-C",
+      "replicate": 1,
+      "products": 6,
+      "periods": 15,
+      "sha256": "c7c5bf83cabd231ffe5c5934ee1aa564e50b8cd9d85012a0158a60d3ad36ada5",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g003",
+      "label": "G-A",
+      "replicate": 1,
+      "products": 6,
+      "periods": 15,
+      "sha256": "7eb480f3731df1b145d4ca51c8bbcf49f925fd507ca6df37298797c364348abd",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g004",
+      "label": "G-B",
+      "replicate": 1,
+      "products": 3,
+      "periods": 5,
+      "sha256": "d1187bbcc507feec3805e4bea2c9c4c8396af9a77f3d027e9a80c5fb9851a01b",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g005",
+      "label": "G-C",
+      "replicate": 1,
+      "products": 3,
+      "periods": 5,
+      "sha256": "c9602d1c9af94b1535956155f71954db213d0007492be8c2a78c0f7e9cf68769",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g006",
+      "label": "G-A",
+      "replicate": 1,
+      "products": 3,
+      "periods": 5,
+      "sha256": "87552c99a5cd7f7b5ef9c6c525aa0429586f5e57ef305e1f34d0c6d87ad908e3",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g007",
+      "label": "G-C",
+      "replicate": 2,
+      "products": 3,
+      "periods": 5,
+      "sha256": "c9602d1c9af94b1535956155f71954db213d0007492be8c2a78c0f7e9cf68769",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g008",
+      "label": "G-A",
+      "replicate": 2,
+      "products": 3,
+      "periods": 5,
+      "sha256": "87552c99a5cd7f7b5ef9c6c525aa0429586f5e57ef305e1f34d0c6d87ad908e3",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g009",
+      "label": "G-C",
+      "replicate": 2,
+      "products": 6,
+      "periods": 15,
+      "sha256": "c7c5bf83cabd231ffe5c5934ee1aa564e50b8cd9d85012a0158a60d3ad36ada5",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g010",
+      "label": "G-A",
+      "replicate": 2,
+      "products": 6,
+      "periods": 15,
+      "sha256": "7eb480f3731df1b145d4ca51c8bbcf49f925fd507ca6df37298797c364348abd",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g011",
+      "label": "G-B",
+      "replicate": 2,
+      "products": 6,
+      "periods": 15,
+      "sha256": "f8383879e11d364a2ea66019c30b2f3436c1f24add66aabea993844989bea26d",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g012",
+      "label": "G-B",
+      "replicate": 2,
+      "products": 3,
+      "periods": 5,
+      "sha256": "d1187bbcc507feec3805e4bea2c9c4c8396af9a77f3d027e9a80c5fb9851a01b",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g013",
+      "label": "G-B",
+      "replicate": 3,
+      "products": 6,
+      "periods": 15,
+      "sha256": "f8383879e11d364a2ea66019c30b2f3436c1f24add66aabea993844989bea26d",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g014",
+      "label": "G-C",
+      "replicate": 3,
+      "products": 6,
+      "periods": 15,
+      "sha256": "c7c5bf83cabd231ffe5c5934ee1aa564e50b8cd9d85012a0158a60d3ad36ada5",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g015",
+      "label": "G-A",
+      "replicate": 3,
+      "products": 6,
+      "periods": 15,
+      "sha256": "7eb480f3731df1b145d4ca51c8bbcf49f925fd507ca6df37298797c364348abd",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g016",
+      "label": "G-C",
+      "replicate": 3,
+      "products": 3,
+      "periods": 5,
+      "sha256": "c9602d1c9af94b1535956155f71954db213d0007492be8c2a78c0f7e9cf68769",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g017",
+      "label": "G-A",
+      "replicate": 3,
+      "products": 3,
+      "periods": 5,
+      "sha256": "87552c99a5cd7f7b5ef9c6c525aa0429586f5e57ef305e1f34d0c6d87ad908e3",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    },
+    {
+      "case": "g018",
+      "label": "G-B",
+      "replicate": 3,
+      "products": 3,
+      "periods": 5,
+      "sha256": "d1187bbcc507feec3805e4bea2c9c4c8396af9a77f3d027e9a80c5fb9851a01b",
+      "system_sha256": "5dafa0ab6d4552fbc3a74f016afceb58e180e78da29831918c9aeea2566e4aed",
+      "order": []
+    }
+  ],
+  "generation_requests": 18,
+  "planned_historical_branches": 0,
+  "historical_call_ceiling": 0,
+  "declared_context_tokens": 131072,
+  "declared_checkpoint_revision": "f356f2747216d7e98fee755df25987459fc19089",
+  "solver_settings": {
+    "OutputFlag": 0,
+    "TimeLimit": 60,
+    "MIPGap": 0.0,
+    "MIPGapAbs": 1e-09,
+    "DualReductions": 0,
+    "Threads": 1
+  },
+  "model_version": "2cda0b557de40ec52678e30a54f5476ec1e7635d21635168b3610b61aa541e56",
+  "generation": {
+    "model": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+    "temperature": 0.6,
+    "reasoning_effort": "low",
+    "max_tokens": 8192,
+    "max_retries": 0
+  },
+  "repair": {
+    "model": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+    "temperature": 0.3,
+    "reasoning_effort": "low",
+    "max_tokens": 24576,
+    "max_retries": 0
+  },
+  "repair_system": "71f68d8ec68408d3354239cc1f552f6fe3b64d073fd90cef8b15b3c634be633f",
+  "repair_template": "be3e74871ea18005e1b72369ec09731ddcbc018a62d58053f4e625acf8e26ad2"
+}

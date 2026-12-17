@@ -115,6 +115,14 @@ def request_instance_json(
     options = {} if max_retries is None else {"max_retries": max_retries}
     with OpenAI(base_url=LLM_BASE_URL, api_key="local", **options) as client:
         start = time.perf_counter()
+        if event is not None and "request_id" in event:
+            event["sent_settings"] = {
+                "model": model,
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+                "extra_body": extra_body,
+                **options,
+            }
         response = client.chat.completions.create(
             model=model,
             messages=[
@@ -134,12 +142,14 @@ def request_instance_json(
     finish_reason = getattr(choice, "finish_reason", None)
     if event is not None:
         event["response_model"] = getattr(response, "model", None)
+        if "request_id" in event:
+            event["response_id"] = getattr(response, "id", None)
         event.update(stats, finish_reason=finish_reason)
     print_usage(stats, max_tokens, finish_reason)
     return choice.message.content, elapsed
 
 
-def parse_instance_json(output):
+def parse_instance_json(output, *, strict=False):
     """Parse plain JSON or the final answer of an MLX GPT-OSS response."""
     if not isinstance(output, str) or not output.strip():
         raise ValueError("The model returned no final answer.")
@@ -158,4 +168,15 @@ def parse_instance_json(output):
         _, end, text = text.partition("</think>")
         if not end or not text.strip():
             raise ValueError("The model returned no final answer after reasoning.")
+    if strict:
+        def unique(pairs):
+            obj = dict(pairs)
+            if len(obj) != len(pairs):
+                raise ValueError("Duplicate JSON key")
+            return obj
+
+        def reject_nonfinite(value):
+            raise ValueError(f"Invalid JSON number {value}")
+
+        return json.loads(text, object_pairs_hook=unique, parse_constant=reject_nonfinite)
     return json.loads(text)

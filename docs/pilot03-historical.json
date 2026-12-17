@@ -1,0 +1,257 @@
+{
+  "study": "p03-history",
+  "kind": "historical",
+  "seed": 20261217,
+  "size": null,
+  "replications": null,
+  "version": "pilot-03.1",
+  "slots": [
+    {
+      "case": "001",
+      "source": "instance_001.json",
+      "digest": "5a2be735501aadc1b560bb282337c9e5c6e9b47112a2b946d57d3e8440ad5228",
+      "source_mode": "Controlled v1",
+      "order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "001",
+          "5a2be735501aadc1b560bb282337c9e5c6e9b47112a2b946d57d3e8440ad5228",
+          "B"
+        ],
+        [
+          "p03-history",
+          "001",
+          "5a2be735501aadc1b560bb282337c9e5c6e9b47112a2b946d57d3e8440ad5228",
+          "A"
+        ],
+        [
+          "p03-history",
+          "001",
+          "5a2be735501aadc1b560bb282337c9e5c6e9b47112a2b946d57d3e8440ad5228",
+          "C"
+        ]
+      ]
+    },
+    {
+      "case": "002",
+      "source": "instance_002.json",
+      "digest": "09c0b2891076d9e8a6addc4cfce5cc42dd1e52e4a035380e6077ed48fc596c76",
+      "source_mode": "Controlled v1",
+      "order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "002",
+          "09c0b2891076d9e8a6addc4cfce5cc42dd1e52e4a035380e6077ed48fc596c76",
+          "B"
+        ],
+        [
+          "p03-history",
+          "002",
+          "09c0b2891076d9e8a6addc4cfce5cc42dd1e52e4a035380e6077ed48fc596c76",
+          "C"
+        ],
+        [
+          "p03-history",
+          "002",
+          "09c0b2891076d9e8a6addc4cfce5cc42dd1e52e4a035380e6077ed48fc596c76",
+          "A"
+        ]
+      ]
+    },
+    {
+      "case": "003",
+      "source": "instance_003.json",
+      "digest": "f04002c7fcf19cc9eb7dda9a2bd1e53b2ef1239f2e0bbe2b5ab933a3f932aaec",
+      "source_mode": "Manual",
+      "order": [
+        "A",
+        "C",
+        "B"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "003",
+          "f04002c7fcf19cc9eb7dda9a2bd1e53b2ef1239f2e0bbe2b5ab933a3f932aaec",
+          "A"
+        ],
+        [
+          "p03-history",
+          "003",
+          "f04002c7fcf19cc9eb7dda9a2bd1e53b2ef1239f2e0bbe2b5ab933a3f932aaec",
+          "C"
+        ],
+        [
+          "p03-history",
+          "003",
+          "f04002c7fcf19cc9eb7dda9a2bd1e53b2ef1239f2e0bbe2b5ab933a3f932aaec",
+          "B"
+        ]
+      ]
+    },
+    {
+      "case": "004",
+      "source": "instance_004.json",
+      "digest": "7b4c2b192666d42f81c65f9f84e8dacb8f33baeed41a3b62275bb651ef472c6c",
+      "source_mode": "Manual",
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "004",
+          "7b4c2b192666d42f81c65f9f84e8dacb8f33baeed41a3b62275bb651ef472c6c",
+          "A"
+        ],
+        [
+          "p03-history",
+          "004",
+          "7b4c2b192666d42f81c65f9f84e8dacb8f33baeed41a3b62275bb651ef472c6c",
+          "B"
+        ],
+        [
+          "p03-history",
+          "004",
+          "7b4c2b192666d42f81c65f9f84e8dacb8f33baeed41a3b62275bb651ef472c6c",
+          "C"
+        ]
+      ]
+    },
+    {
+      "case": "005",
+      "source": "instance_005.json",
+      "digest": "93d5f11816c9282912e2a798ca227e99cc734a6de94471fe7ec5b402083c537f",
+      "source_mode": "Manual",
+      "order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "005",
+          "93d5f11816c9282912e2a798ca227e99cc734a6de94471fe7ec5b402083c537f",
+          "B"
+        ],
+        [
+          "p03-history",
+          "005",
+          "93d5f11816c9282912e2a798ca227e99cc734a6de94471fe7ec5b402083c537f",
+          "A"
+        ],
+        [
+          "p03-history",
+          "005",
+          "93d5f11816c9282912e2a798ca227e99cc734a6de94471fe7ec5b402083c537f",
+          "C"
+        ]
+      ]
+    },
+    {
+      "case": "006",
+      "source": "instance_006.json",
+      "digest": "498e920cb25b018b053bfdc209d291ca37b7ac31a7e836d34360a3836f57053d",
+      "source_mode": "Manual",
+      "order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "006",
+          "498e920cb25b018b053bfdc209d291ca37b7ac31a7e836d34360a3836f57053d",
+          "B"
+        ],
+        [
+          "p03-history",
+          "006",
+          "498e920cb25b018b053bfdc209d291ca37b7ac31a7e836d34360a3836f57053d",
+          "C"
+        ],
+        [
+          "p03-history",
+          "006",
+          "498e920cb25b018b053bfdc209d291ca37b7ac31a7e836d34360a3836f57053d",
+          "A"
+        ]
+      ]
+    },
+    {
+      "case": "008",
+      "source": "instance_008.json",
+      "digest": "f615ab4fab2057ac27ac511ba29ca1c091c13158d966046b9e4399284185a631",
+      "source_mode": "Controlled v1",
+      "order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "branches": [
+        [
+          "p03-history",
+          "008",
+          "f615ab4fab2057ac27ac511ba29ca1c091c13158d966046b9e4399284185a631",
+          "B"
+        ],
+        [
+          "p03-history",
+          "008",
+          "f615ab4fab2057ac27ac511ba29ca1c091c13158d966046b9e4399284185a631",
+          "C"
+        ],
+        [
+          "p03-history",
+          "008",
+          "f615ab4fab2057ac27ac511ba29ca1c091c13158d966046b9e4399284185a631",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "generation_requests": 0,
+  "planned_historical_branches": 21,
+  "historical_call_ceiling": 63,
+  "declared_context_tokens": 131072,
+  "declared_checkpoint_revision": "f356f2747216d7e98fee755df25987459fc19089",
+  "solver_settings": {
+    "OutputFlag": 0,
+    "TimeLimit": 60,
+    "MIPGap": 0.0,
+    "MIPGapAbs": 1e-09,
+    "DualReductions": 0,
+    "Threads": 1
+  },
+  "model_version": "2cda0b557de40ec52678e30a54f5476ec1e7635d21635168b3610b61aa541e56",
+  "generation": {
+    "model": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+    "temperature": 0.6,
+    "reasoning_effort": "low",
+    "max_tokens": 8192,
+    "max_retries": 0
+  },
+  "repair": {
+    "model": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+    "temperature": 0.3,
+    "reasoning_effort": "low",
+    "max_tokens": 24576,
+    "max_retries": 0
+  },
+  "repair_system": "71f68d8ec68408d3354239cc1f552f6fe3b64d073fd90cef8b15b3c634be633f",
+  "repair_template": "be3e74871ea18005e1b72369ec09731ddcbc018a62d58053f4e625acf8e26ad2"
+}
