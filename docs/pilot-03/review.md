@@ -37,4 +37,4 @@ Enhanced and Basic both succeeded on five originals. Each alone succeeded on one
 
 The suggested design uses 50 shuffled blocks of G-A, G-B and G-C for 150 fresh generation requests. Keep the existing shared ranges and settings for comparability. Record the chosen size and settings before starting. Include every proven infeasible original in repair, reporting initially in-band and off-band groups separately. At 3×5 the pilot supplied six infeasible originals, only two already in band. The number of independent eligible pairs and discordances in the formal study remains unknown. The pilot cannot establish power or predict a winning arm.
 
-Use [Studio results](http://127.0.0.1:8765/pilot03.html?kind=pilot) or the [formal design preview](http://127.0.0.1:8765/pilot03.html?kind=formal). See the [study guide](pilot03.md) for recovery, export and analysis definitions.
+Use [Studio results](http://127.0.0.1:8765/pilot03.html?kind=pilot) or the [formal design preview](http://127.0.0.1:8765/pilot03.html?kind=formal). See the [study guide](README.md) for recovery, export and analysis definitions.

@@ -1,6 +1,6 @@
 """Format notebook comparisons without requiring a running solver or LLM."""
 
-from experiment_history import load_repair_history, load_results
+from clsp.history import load_repair_history, load_results
 
 
 def _table(headers, rows, show_model):

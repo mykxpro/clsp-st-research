@@ -5,8 +5,7 @@ from dataclasses import asdict
 from hashlib import sha256
 
 from clsp import paths
-from clsp.controlled import VERSION, Controlled, controlled_brief, measure
-from clsp.generation_report import used_slots
+from clsp.history import load_results, operation, record_candidate
 from clsp.instances import TARGET_UTILISATION, production_workload, validate_instance
 from clsp.llm import (
     GENERATION_MAX_TOKENS,
@@ -16,7 +15,8 @@ from clsp.llm import (
     request_instance_json,
 )
 from clsp.paths import latest_version
-from experiment_history import load_results, operation, record_candidate
+from clsp.workflows.controlled import VERSION, Controlled, controlled_brief, measure
+from clsp.workflows.generation_report import used_slots
 
 __all__ = ["generate_instance", "latest_version", "next_original", "validate_generated_instance"]
 

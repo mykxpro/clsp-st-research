@@ -14,15 +14,13 @@ from unittest.mock import patch
 import gurobipy as gp
 from gurobipy import GRB
 
-import clsp_model
-import experiment_history as history
-import generate_instance as generation
-import repair_instance
-import studio
-from clsp import llm, paths
-from clsp.controlled import BANDS, SIZES, VERSION, Controlled, measure, plan, target_test
-from clsp.generation_report import counts, generation_rows, next_request, summary_markdown
+from clsp import history, llm, paths, solver
 from clsp.instances import input_digest, validate_instance
+from clsp.studio import server as studio
+from clsp.workflows import generate as generation
+from clsp.workflows import repair as repair_module
+from clsp.workflows.controlled import BANDS, SIZES, VERSION, Controlled, measure, plan, target_test
+from clsp.workflows.generation_report import counts, generation_rows, next_request, summary_markdown
 
 
 def instance(demand, capacity, setup):
@@ -199,7 +197,7 @@ class DesignTests(unittest.TestCase):
             (j["capacity"], GRB.INFEASIBLE),
             ([189, 94, 137, 213, 47], GRB.OPTIMAL),
         ]:
-            with clsp_model.build_model({**j, "capacity": cap})[0] as model:
+            with solver.build_model({**j, "capacity": cap})[0] as model:
                 model.Params.OutputFlag = 0
                 model.Params.DualReductions = 0
                 model.optimize()
@@ -298,13 +296,13 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(
             generation_rows()[0]["prompt_sha256"], hashlib.sha256(preview.encode()).hexdigest()
         )
-        clsp_model.solve_instance(p)
+        solver.solve_instance(p)
         raw = paths.iis_path_for(p).read_text()
         self.call.return_value = self.reply(fixture() | {"setup_time": [0.5] * 3})
-        repair_instance.repair_instance(p)
+        repair_module.repair_instance(p)
         repair = self.call.call_args.kwargs
         self.assertEqual(
-            repair["messages"][1]["content"], repair_instance.repair_prompt(j, raw, 1350, 5, 270)
+            repair["messages"][1]["content"], repair_module.repair_prompt(j, raw, 1350, 5, 270)
         )
         self.assertEqual(repair["max_tokens"], llm.REPAIR_MAX_TOKENS)
         self.assertNotIn("max_retries", self.client.call_args.kwargs)
@@ -384,7 +382,7 @@ class HistoryTests(unittest.TestCase):
         with self.assertRaises(ConnectionError):
             generation.generate_instance(**row)
         before = history.EVENTS_FILE.read_bytes()
-        with patch.object(clsp_model, "recover_results", side_effect=AssertionError):
+        with patch.object(solver, "recover_results", side_effect=AssertionError):
             summary_markdown()
             generation.generation_prompt(**row)
             self.assertEqual(next_request("study", llm.LLM_MODEL), schedule[1])
@@ -417,6 +415,6 @@ class HistoryTests(unittest.TestCase):
     def test_example_stays_in_sync(self):
         design = Controlled("example", "high")
         preview = generation.generation_prompt(6, 15, controlled=design)
-        path = Path(__file__).resolve().parents[1] / "docs" / "controlled-v1-6x15-high.txt"
+        path = Path(__file__).resolve().parents[1] / "docs" / "baseline" / "controlled-v1-6x15-high.txt"
         self.assertEqual(preview, path.read_text())
         self.assertEqual(0, self.call.call_count)

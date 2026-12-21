@@ -12,7 +12,7 @@ GENERATION_MAX_TOKENS = 8192
 REPAIR_MAX_TOKENS = 24576
 
 # Only list templates that support switching. Some Qwen variants have a fixed mode.
-THINKING_MODELS = ("mlx-community/Qwen3-8B-4bit",)
+THINKING_MODELS = ("mlx-community/Qwen3-8B-4bit", "mlx-community/Qwen3.6-35B-A3B-4bit")
 GPT_EFFORTS = ("low", "medium", "high")
 
 

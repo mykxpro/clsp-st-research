@@ -12,7 +12,7 @@ from statistics import pstdev
 
 from clsp.instances import input_digest, validate_instance
 from clsp.llm import parse_instance_json
-from generate_instance import GENERATION_SYSTEM_PROMPT, _contract
+from clsp.workflows.generate import GENERATION_SYSTEM_PROMPT, _contract
 
 VERSION = "pilot-03.1"
 FORMAL_REPS = 50

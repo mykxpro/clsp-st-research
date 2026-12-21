@@ -1,0 +1,4 @@
+# The experiment checks the exact protocol bytes, including whitespace.
+clsp/experiment02/protocol.md -text whitespace=-blank-at-eol,-blank-at-eof
+# Preserve the original spreadsheet export.
+docs/baseline/controlled-v1-pilot-02.csv -text whitespace=cr-at-eol

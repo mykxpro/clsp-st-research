@@ -484,7 +484,7 @@ export function createScene(view) {
       bad = mood === 'sad';
     const elapsed = (now - last) / 1000,
       age = (now - since) / 1000;
-    if (!still && !drag && elapsed < 1 / (busy || age < 2 ? 35 : 24)) {
+    if (!still && !drag && elapsed < 1 / (busy || age < 2 ? 30 : 10)) {
       request();
       return;
     }
@@ -630,16 +630,28 @@ export function createScene(view) {
     },
     { passive: false },
   );
-  new ResizeObserver(layout).observe(view);
-  new IntersectionObserver(([entry]) => {
+  const resize=new ResizeObserver(layout); resize.observe(view);
+  const visibility=new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting;
     request();
-  }).observe(view);
+  }); visibility.observe(view);
   document.addEventListener('visibilitychange', request);
   reduce.addEventListener('change', request);
   layout();
   return {
     reset,
+    dispose(){
+      active=false;
+      cancelAnimationFrame(frame);
+      resize.disconnect(); visibility.disconnect();
+      document.removeEventListener('visibilitychange',request);
+      reduce.removeEventListener('change',request);
+      scene.traverse(o=>{
+        o.geometry?.dispose();
+        for(const m of [o.material].flat()) {m?.map?.dispose();m?.dispose();}
+      });
+      renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
+    },
     express(next) {
       if (mood === next) return;
       mood = next;

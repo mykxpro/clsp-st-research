@@ -4,8 +4,8 @@ import itertools
 from collections import Counter, defaultdict
 from statistics import median
 
-import experiment_history as history
-from clsp.controlled import BANDS, BLOCKS, DEFAULT_SEED, SIZES, VERSION, plan
+from clsp import history
+from clsp.workflows.controlled import BANDS, BLOCKS, DEFAULT_SEED, SIZES, VERSION, plan
 
 OUTCOMES = (
     "saved",

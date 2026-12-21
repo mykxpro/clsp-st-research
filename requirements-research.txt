@@ -1,0 +1,11 @@
+# Apple Silicon, Python 3.14. Studio --demo needs none of these packages.
+gurobipy==14.0.0
+numpy==2.5.5
+psutil==7.2.2
+mlx==0.32.5
+mlx-lm==0.32.2
+transformers==5.27.1
+tokenizers==0.23.3
+jinja2==3.1.6
+huggingface-hub==2.7.0
+openai==3.69.1

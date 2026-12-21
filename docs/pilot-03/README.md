@@ -12,15 +12,15 @@
 
 | Study | Design | Scheduled generation | Repairs |
 | --- | --- | ---: | --- |
-| [Historical repair pilot](pilot03-historical.json) | Pilot 02 originals 001–006 and 008 | 0 | 21 branches, up to 63 calls |
-| [Generation pilot](pilot03-generation.json) | G-A, G-B and G-C × 3×5 and 6×15 × 3 replicates | 18 | None |
+| [Historical repair pilot](historical.json) | Pilot 02 originals 001–006 and 008 | 0 | 21 branches, up to 63 calls |
+| [Generation pilot](generation.json) | G-A, G-B and G-C × 3×5 and 6×15 × 3 replicates | 18 | None |
 | Formal | One frozen size × three prompts × **50 independent replicates per prompt** | **150** | Three branches per proven infeasible original |
 
 Manual and Controlled v1 remain available with their own prompts, budgets, schedules and files. The local Pilot 02 diagnosis reports 11 truncations among 14 completed responses, including 10/10 High. All three Low responses were on case 005. These observations motivate the new pilot. They cannot establish an effect of reasoning effort. Never pool either pilot or earlier data with the formal sample.
 
 ### Preview without MLX or study writes
 
-Run commands from the repository root. Read-only actions are `plan`, `view` and `report`. The historical preview shows provenance and order until the original has a fresh solve. [Case 008 examples](pilot03-feedback.md) show all three full feedback blocks without requiring a study.
+Run commands from the repository root. Read-only actions are `plan`, `view` and `report`. The historical preview shows provenance and order until the original has a fresh solve. [Case 008 examples](feedback.md) show all three full feedback blocks without requiring a study.
 
 ~~~sh
 .venv/bin/python -B -m clsp.pilot03 plan
@@ -31,7 +31,7 @@ Run commands from the repository root. Read-only actions are `plan`, `view` and 
 .venv/bin/python -B -m clsp.pilot03 plan --kind formal --size 3x5 --replications 12
 ~~~
 
-Both formal sizes above are examples. Choose **one** after inspecting pilot structural yield, diversity and time. Record that decision and the ranges before the first formal request, independently of repair outcomes. The default comes from `FORMAL_REPS` in [design.py](../clsp/pilot03/design.py). A positive integer `--replications R` gives R independently shuffled blocks of three, 3R slots. Each block contains G-A, G-B and G-C once. Each label has one byte-identical rendered user prompt at that size across all blocks. The schedule seed (default 20261217) determines order only. Replicate and seed never enter the prompt or seed MLX. Each request starts with just two messages, with no shared conversation. Missing or failed slots receive no replacements. Inspect hashes in the plan.
+Both formal sizes above are examples. Choose **one** after inspecting pilot structural yield, diversity and time. Record that decision and the ranges before the first formal request, independently of repair outcomes. The default comes from `FORMAL_REPS` in [design.py](../../clsp/pilot03/design.py). A positive integer `--replications R` gives R independently shuffled blocks of three, 3R slots. Each block contains G-A, G-B and G-C once. Each label has one byte-identical rendered user prompt at that size across all blocks. The schedule seed (default 20261217) determines order only. Replicate and seed never enter the prompt or seed MLX. Each request starts with just two messages, with no shared conversation. Missing or failed slots receive no replacements. Inspect hashes in the plan.
 
 ### Execute later, only when ready
 
@@ -42,7 +42,7 @@ Start Studio with `.venv/bin/python studio.py`. Use the [generation dashboard](h
 3. **Results** shows valid and distinct counts, feasibility, band compliance, joint success and the case log. Use **Needs attention** for pending solves, unresolved calls, unfinished arms or missing references. Use **Export CSVs** to refresh the four CSVs and summary on the server under the loaded study. Export is available only after a study starts.
 4. Closing the tab does not cancel a request. Reload the plan to see recorded progress. Studio remembers the last started settings per kind in this browser. The on-disk journal remains authoritative. To switch studies or browsers, enter the original ID, size, seed and count. Frozen settings cannot be changed in place.
 
-The final section in [the notebook](../clsp_st_experiments.ipynb) is self-contained and defaults to viewing. Skip **Run All** because earlier cells are live baseline controls. Studio, the notebook and the CLI share the same study files. Pass the same kind, study ID, seed, size and replication count on every invocation. Defaults are `p03-history`, `p03-generation` and `formal-01`. Use a fresh `--study` for any new design.
+The final section in [the notebook](../../notebooks/clsp_st_experiments.ipynb) is self-contained and defaults to viewing. Skip **Run All** because earlier cells are live baseline controls. Studio, the notebook and the CLI share the same study files. Pass the same kind, study ID, seed, size and replication count on every invocation. Defaults are `p03-history`, `p03-generation` and `formal-01`. Use a fresh `--study` for any new design.
 
 **The following commands write study files.** For case 005, solve once, preview, then run all three arms in scheduled order. Only `paired` in this block uses MLX. It can submit up to nine requests, skips completed branches and can also solve an unstarted historical original. The reference runs separately and can be computed after the repairs.
 
@@ -101,7 +101,7 @@ The fixed model minimises setup and holding costs under demand balances, continu
 
 Each solve uses one thread, a 60-second limit, disabled dual reductions, zero relative MIP gap and 1e−9 absolute gap. Each feasible plan records objective, status, gap and optimality. Independent audits check balances, activation, nonnegativity, integrality, capacity and cost to 1e−5 absolute tolerance with 1e−9 relative tolerance for cost. The plan is separate from the minimum-change vector.
 
-**Reproducibility check.** The local Sürie conversion index maps original TTM G30 to test0330. Two local copies matched. The [archive](https://www.suerie.de/testsets.html) also covers linked lots. Those solution values are unsuitable for direct comparison here. The optional [reader](../clsp/pilot03/g30.py) uses 6 products × 15 periods, capacities 728, original unit times 0.5, 0.7, 0.9, 1.1, 1.3, 1.5, setup times 40, 20, 20, 20, 40, 50, setup costs 800, 800, 600, 400, 400, 800 and holding costs 5, 5, 1, 3, 2, 1. It preserves zero demands. Opening stock and terminal requirements are zero. Positive holding costs discourage surplus final stock without imposing a new terminal equality. There is no backlogging, setup carry-over, lot linking or overtime. The overtime price file is excluded.
+**Reproducibility check.** The local Sürie conversion index maps original TTM G30 to test0330. Two local copies matched. The [archive](https://www.suerie.de/testsets.html) also covers linked lots. Those solution values are unsuitable for direct comparison here. The optional [reader](../../clsp/pilot03/g30.py) uses 6 products × 15 periods, capacities 728, original unit times 0.5, 0.7, 0.9, 1.1, 1.3, 1.5, setup times 40, 20, 20, 20, 40, 50, setup costs 800, 800, 600, 400, 400, 800 and holding costs 5, 5, 1, 3, 2, 1. It preserves zero demands. Opening stock and terminal requirements are zero. Positive holding costs discourage surplus final stock without imposing a new terminal equality. There is no backlogging, setup carry-over, lot linking or overtime. The overtime price file is excluded.
 
 On this input Gurobi 14.0.0 returned an audited objective of **37,809**, bound 37,808.999999997555 and relative gap about 6.47e−14. This matches the G30 value in [Degraeve and Jans, Table 9](https://www.researchgate.net/publication/220243977_A_New_Dantzig-Wolfe_Reformulation_and_Branch-and-Price_Algorithm_for_the_Capacitated_Lot_Sizing_Problem_with_Set_Up_Times). G30b uses different processing times. The canonical input SHA-256 is `b555837e49ab7e22f7e8829a98c7ad5f227155aa14a9df67a4fc4649d3aab233`. This is a formulation check only. No benchmark was added to a study.
 

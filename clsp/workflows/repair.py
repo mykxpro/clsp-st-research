@@ -3,6 +3,12 @@
 import json
 import sys
 
+from clsp.history import (
+    existing_record,
+    load_repair_history,
+    operation,
+    record_candidate,
+)
 from clsp.instances import (
     TARGET_RANGE,
     TARGET_UTILISATION,
@@ -25,12 +31,6 @@ from clsp.paths import (
     instance_identity,
     latest_version,
     save_candidate,
-)
-from experiment_history import (
-    existing_record,
-    load_repair_history,
-    operation,
-    record_candidate,
 )
 
 MAX_REPAIRS = 3  # Saved candidates plus token-limit failures per original.
@@ -247,6 +247,6 @@ if __name__ == "__main__":
     try:
         selected_path = sys.argv[1] if len(sys.argv) > 1 else None
         candidate = repair_instance(selected_path)
-        print(f"Next: python clsp_model.py {candidate}")
+        print(f"Next: python -m clsp.solver {candidate}")
     except (FileNotFoundError, FileExistsError, RuntimeError, ValueError) as error:
         raise SystemExit(str(error)) from None

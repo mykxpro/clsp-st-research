@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <title>Agentic OR · Research Studio</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home" aria-label="Agentic OR home"
+        ><img src="/mark.svg" alt="" width="34" height="36" />Agentic OR</a
+      >
+      <nav id="links" aria-label="Studio"></nav>
+      <div class="top-tools">
+        <button id="server" class="server" title="Model and connection details">
+          <span id="led"></span><span id="connection">MLX</span>
+        </button>
+        <button class="icon" id="motion" title="Toggle 3D assistant" aria-label="Toggle 3D assistant">
+          <svg><use href="/vendor/icons.svg#orbit" /></svg>
+        </button>
+      </div>
+    </header>
+    <div id="job" role="status" hidden></div>
+    <div id="error" role="alert"></div>
+    <main>
+      <div id="workspace" hidden>
+        <section class="scene" aria-label="Interactive experiment assistant">
+          <div id="view"></div>
+          <div class="speech" role="status" id="speech"></div>
+          <div class="room-title">
+            <div class="eyebrow"><span class="dash"></span><span id="room-number"></span></div>
+            <h1 id="heading"></h1>
+          </div>
+          <div class="view-tools">
+            <button id="reset" title="Reset camera" aria-label="Reset camera">
+              <svg><use href="/vendor/icons.svg#rotate-ccw" /></svg>
+            </button>
+            <button id="expand" title="Expand scene" aria-label="Expand scene">
+              <svg><use href="/vendor/icons.svg#maximize" /></svg>
+            </button>
+          </div>
+          <div class="scene-footer">
+            <div class="room-switch" aria-label="Workspace mode"></div>
+            <span class="hint"
+              ><svg><use href="/vendor/icons.svg#rotate-3d" /></svg>Drag to rotate</span
+            >
+          </div>
+        </section>
+        <aside id="panel" aria-label="Workspace controls"></aside>
+      </div>
+      <div id="reader" hidden></div>
+      <article id="page"></article>
+    </main>
+    <dialog id="connection-dialog" aria-labelledby="modal-heading">
+      <div class="row">
+        <h2 id="modal-heading">Local connection</h2>
+        <button class="icon" aria-label="Close">
+          <svg><use href="/vendor/icons.svg#x" /></svg>
+        </button>
+      </div>
+      <div id="profile" class="stack"></div>
+      <button id="refresh" class="primary">
+        <svg><use href="/vendor/icons.svg#refresh-cw" /></svg>Refresh
+      </button>
+    </dialog>
+  </body>
+</html>

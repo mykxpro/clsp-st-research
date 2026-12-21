@@ -7,6 +7,13 @@ from pathlib import Path
 import gurobipy as gp
 from gurobipy import GRB
 
+from clsp.history import (
+    existing_record,
+    log_event,
+    operation,
+    record_candidate,
+    recorded_measurements,
+)
 from clsp.instances import input_digest, production_workload, validate_instance
 from clsp.paths import (
     candidate_files,
@@ -15,13 +22,6 @@ from clsp.paths import (
     iis_path_for,
     latest_version,
     resolve_instance,
-)
-from experiment_history import (
-    existing_record,
-    log_event,
-    operation,
-    record_candidate,
-    recorded_measurements,
 )
 
 

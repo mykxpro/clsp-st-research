@@ -10,7 +10,7 @@ import gurobipy as gp
 from gurobipy import GRB
 
 from clsp.instances import input_digest
-from clsp_model import build_model
+from clsp.solver import build_model
 
 from .design import candidate, digest, interval, loads
 
@@ -74,6 +74,7 @@ def result(m):
         "solver_version": list(gp.gurobi.version()),
         "settings": SETTINGS,
         "runtime": m.Runtime,
+        "work": m.Work,
         "bound": bound(m) if m.Status != GRB.INFEASIBLE else None,
         "incumbent": m.ObjVal if m.SolCount else None,
         "gap": finite(m.MIPGap) if m.SolCount else None,

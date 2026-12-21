@@ -12,7 +12,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
-import experiment_history as legacy
+from clsp import history as legacy
 from clsp import llm, paths
 from clsp.instances import input_digest, validate_instance
 
@@ -40,7 +40,7 @@ def historical():
     """Only import originals with matching recorded generation, solve and CSV evidence."""
     records = legacy.load_results()
     events = list(legacy._events())
-    baseline = paths.PROJECT_ROOT / "docs" / "pilot03-historical.json"
+    baseline = paths.PROJECT_ROOT / "docs" / "pilot-03" / "historical.json"
     frozen = (
         {r["case"]: r.get("digest") for r in _read(baseline)["slots"]} if baseline.exists() else {}
     )
@@ -121,13 +121,13 @@ def _read(path):
     return json.loads(path.read_bytes())
 
 
-def request(system, text, stage):
+def request(system, text, stage, settings=None):
     return {
         "system": system,
         "prompt": text,
         "system_sha256": d.digest(system),
         "prompt_sha256": d.digest(text),
-        "settings": d.settings(stage),
+        "settings": settings if settings is not None else d.settings(stage),
     }
 
 
@@ -138,7 +138,10 @@ def send(record):
         output, _ = llm.request_instance_json(
             record["system"], record["prompt"], event=record, **record["settings"]
         )
-        record["model_mismatch"] = record.get("response_model") not in (None, d.MODEL)
+        record["model_mismatch"] = record.get("response_model") not in (
+            None,
+            record["settings"]["model"],
+        )
         record["response_sha256"] = d.digest(output) if isinstance(output, str) else None
         record["outcome"] = "truncated" if record.get("finish_reason") == "length" else "returned"
         return output
@@ -196,8 +199,13 @@ class Study:
         size=None,
         replications=None,
         root=None,
+        profile=None,
+        sender=None,
     ):
         self.spec = manifest(study, kind, seed, size, replications)
+        self.sender = sender
+        if profile:
+            self.spec.update(profile)
         self.folder = Path(root or ROOT) / study
         if self.folder.is_symlink():
             raise ValueError("Unsafe study path")
@@ -257,7 +265,9 @@ class Study:
             if self.spec["kind"] == "historical":
                 return row
             text = d.generation_text(row["label"], row["products"], row["periods"])
-            payload = request(d.GENERATION_SYSTEM_PROMPT, text, "generation")
+            payload = request(
+                d.GENERATION_SYSTEM_PROMPT, text, "generation", self.spec["generation"]
+            )
             if (
                 payload["prompt_sha256"] != row["sha256"]
                 or payload["system_sha256"] != row["system_sha256"]
@@ -281,7 +291,7 @@ class Study:
             raise ValueError("Candidate provenance mismatch")
         raw = None if arm == "A" else solver.verified_iis(a, r, self.iis)
         text = d.repair_text(case["original"], a, arm, history(b), raw)
-        return request(d.REPAIR_SYSTEM, text, "repair")
+        return request(d.REPAIR_SYSTEM, text, "repair", self.spec["repair"])
 
     def _add(self, s, key, a):
         if key in s["cases"]:
@@ -310,7 +320,7 @@ class Study:
             r.update(input_digest=r["prompt_sha256"])
             s["generations"][key] = r
             self.checkpoint(s)
-            output = send(r)
+            output = (self.sender or send)(r)
             if r["outcome"] == "returned":
                 try:
                     a = llm.parse_instance_json(output, strict=True)
@@ -419,7 +429,7 @@ class Study:
             )
             b["calls"].append(call)
             self.checkpoint(s)
-            output = send(call)
+            output = (self.sender or send)(call)
             if call["outcome"] == "returned":
                 try:
                     a = d.parse_capacity(c["original"], output)

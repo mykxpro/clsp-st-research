@@ -10,14 +10,11 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import clsp_model
-import experiment_history as history
-import generate_instance as generate
-import repair_instance as repair
-from clsp import llm, paths
+from clsp import history, llm, paths, solver
 from clsp.instances import input_digest
 from clsp.llm import parse_instance_json, request_instance_json, response_usage
-from clsp.reporting import comparison_markdown
+from clsp.workflows import generate, repair
+from clsp.workflows.reporting import comparison_markdown
 
 
 def benchmark():
@@ -82,11 +79,11 @@ class WorkflowTests(unittest.TestCase):
             original = generate.generate_instance(
                 model="local/gpt-oss-20b", reasoning_effort="medium"
             )
-            clsp_model.solve_instance(original)
+            solver.solve_instance(original)
             with self.assertRaises(repair.RepairTokenLimit):
                 repair.repair_instance(original, reasoning_effort="low")
             candidate = repair.repair_instance(original, reasoning_effort="high")
-            clsp_model.solve_instance(candidate)
+            solver.solve_instance(candidate)
             calls = [call.kwargs for call in create.call_args_list]
         self.assertEqual(
             [call["extra_body"]["chat_template_kwargs"]["reasoning_effort"] for call in calls],
@@ -103,7 +100,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(history.load_repair_history()[1][0]["reasoning_effort"], "low")
         self.assertIn("low", comparison_markdown())
         history.RESULTS_FILE.unlink()
-        clsp_model.recover_results()
+        solver.recover_results()
         self.assertEqual(
             [r["reasoning_effort"] for r in history.load_results()], ["medium", "high"]
         )
@@ -143,16 +140,16 @@ class WorkflowTests(unittest.TestCase):
                 for data in (self.data, {**self.data, "capacity": [6] * 5})
             ]
             original = generate.generate_instance(model=model, reasoning_effort="off")
-            clsp_model.solve_instance(original)
+            solver.solve_instance(original)
             candidate = repair.repair_instance(original, model=model, reasoning_effort="on")
-            clsp_model.solve_instance(candidate)
+            solver.solve_instance(candidate)
             for call, enabled in zip(create.call_args_list, (False, True), strict=True):
                 self.assertEqual(
                     call.kwargs["extra_body"],
                     {"chat_template_kwargs": {"enable_thinking": enabled}},
                 )
         history.RESULTS_FILE.unlink()
-        clsp_model.recover_results()
+        solver.recover_results()
         self.assertEqual([r["reasoning_effort"] for r in history.load_results()], ["off", "on"])
 
     def test_previous_csv_keeps_unknown_effort_on_next_write(self):
@@ -215,7 +212,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_solve_repair_and_retry_history(self):
         original = self.generate_original()
-        self.assertEqual(clsp_model.solve_instance(original.name)["feasibility"], "Infeasible")
+        self.assertEqual(solver.solve_instance(original.name)["feasibility"], "Infeasible")
         self.assertTrue((paths.IIS_DIR / "instance_001_iis.ilp").is_file())
         with patch.object(repair, "request_instance_json", response({}, finish="length")):
             for _ in range(2):
@@ -237,7 +234,7 @@ class WorkflowTests(unittest.TestCase):
         ):
             repair.repair_instance(original.name)
         request.assert_not_called()
-        result = clsp_model.solve_instance(candidate)
+        result = solver.solve_instance(candidate)
         self.assertEqual(result["feasibility"], "Feasible")
         self.assertEqual(result["objective"], 15)
         self.assertFalse(paths.iis_path_for(candidate).exists())
@@ -252,7 +249,7 @@ class WorkflowTests(unittest.TestCase):
 
     def test_attempt_cap_and_isolation(self):
         original = self.generate_original()
-        clsp_model.solve_instance(original)
+        solver.solve_instance(original)
         with patch.object(
             repair, "request_instance_json", side_effect=response({}, finish="length")
         ) as request:
@@ -271,28 +268,28 @@ class WorkflowTests(unittest.TestCase):
 
     def test_recovery_replaces_missing_iis_and_keeps_measurements(self):
         original = self.generate_original()
-        clsp_model.solve_instance(original)
+        solver.solve_instance(original)
         before = history.load_results()[0]
         paths.iis_path_for(original).unlink()
-        self.assertEqual(clsp_model.recover_results()["recovered"], 1)
+        self.assertEqual(solver.recover_results()["recovered"], 1)
         self.assertTrue(paths.has_current_iis(original))
-        self.assertEqual(clsp_model.recover_results()["skipped"], 1)
+        self.assertEqual(solver.recover_results()["skipped"], 1)
         after = history.load_results()[0]
         for field in ("llm_model", "llm_seconds", "solve_seconds", "source"):
             self.assertEqual(before[field], after[field])
 
     def test_missing_csv_recovery_restores_only_verified_measurements(self):
         original = self.generate_original()
-        clsp_model.solve_instance(original)
+        solver.solve_instance(original)
         before = history.load_results()[0]
         history.RESULTS_FILE.unlink()
-        self.assertEqual(clsp_model.recover_results()["recovered"], 1)
+        self.assertEqual(solver.recover_results()["recovered"], 1)
         after = history.load_results()[0]
         self.assertEqual(after["source"], "reconstructed")
         for field in ("llm_model", "llm_seconds", "solve_seconds"):
             self.assertEqual(before[field], after[field])
         original.write_text(json.dumps({**self.data, "capacity": [6] * 5}))
-        self.assertEqual(clsp_model.recover_results()["recovered"], 1)
+        self.assertEqual(solver.recover_results()["recovered"], 1)
         self.assertEqual(history.load_results()[-1]["llm_model"], "")
 
     def test_legacy_retries_are_replayed_once(self):

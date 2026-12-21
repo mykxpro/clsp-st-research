@@ -1,5 +1,6 @@
-# Local environment and caches
+# Environments, credentials and caches
 .venv/
+node_modules/
 __pycache__/
 *.py[cod]
 .ruff_cache/
@@ -10,11 +11,16 @@ __pycache__/
 .env.*
 *.lic
 gurobi.log
+/.studio-locks/
 
-# Local research data and analyses
-/outputs/
+# Model weights and local research evidence
+*.safetensors
+/models/
+/data/
 /archive/
-/reports/
-
-# Isolated research runs
 /research_runs/
+/runs/
+/reports/
+/outputs/
+/output/
+/tmp/

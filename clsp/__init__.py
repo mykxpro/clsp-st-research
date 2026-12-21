@@ -1,1 +1,1 @@
-"""Shared services for the CLSP-ST benchmark notebook and command-line scripts."""
+"""Shared CLSP-ST model, validation, inference and experiment services."""

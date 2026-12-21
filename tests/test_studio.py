@@ -8,11 +8,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-import experiment_history as history
-import generate_instance
-import repair_instance
-import studio
-from clsp import paths
+from clsp import history, paths
+from clsp.studio import server as studio
+from clsp.workflows import generate
+from clsp.workflows import repair as repair_module
 
 
 def sample(capacity):
@@ -50,10 +49,10 @@ class StudioTests(unittest.TestCase):
             patch.object(studio, "connection", return_value={"online": True})
         )
         self.generate = self.enterContext(
-            patch.object(generate_instance, "request_instance_json")
+            patch.object(generate, "request_instance_json")
         )
         self.repair = self.enterContext(
-            patch.object(repair_instance, "request_instance_json")
+            patch.object(repair_module, "request_instance_json")
         )
         self.options = {
             "action": "generate",
@@ -186,7 +185,7 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(self.current()["feasibility"], "Pending")
             self.step("solve")
             self.assertEqual(self.current()["feasibility"], "Infeasible")
-        with self.assertRaises(repair_instance.RepairLimitReached):
+        with self.assertRaises(repair_module.RepairLimitReached):
             self.step("repair")
         self.assertEqual(self.repair.call_count, 3)
         studio.run_experiment(self.options, self.progress)
