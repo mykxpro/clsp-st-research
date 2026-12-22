@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ ! -x .venv/bin/python ]; then
+    echo "Missing .venv. Run the one-time setup in README.md first." >&2
+    exit 1
+fi
+exec .venv/bin/python -B -u -m scripts.start
