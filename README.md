@@ -13,7 +13,27 @@ Paste this into **one Terminal window** from any folder on your Mac.
 
 The warning `mlx_lm.server is not recommended for production` is expected. Leave Terminal open while the model loads. You don’t need to run the command again.
 
-**Stop** with **Ctrl+C**. If MLX was already running in another terminal, press **Ctrl+C** there too to stop it.
+## Use Qwen with DeepSeek Harness
+
+If Studio is already running with Qwen, use the same server. To start MLX alone, run this instead.
+
+```sh
+~/clsp-st-research/start mlx
+```
+
+Wait for **MLX ready**. Keep the terminal open. In Harness, use the OpenAI-compatible provider with base URL `http://127.0.0.1:8080/v1` and model `mlx-community/Qwen3.6-35B-A3B-4bit`.
+
+## Stop
+
+Press **Ctrl+C** in the terminal you used to start the services. This leaves any previously running MLX server alone.
+
+To stop Studio and this project's Qwen server from **any terminal**, even if you closed the original window, run this after requests finish.
+
+```sh
+~/clsp-st-research/stop
+```
+
+If Harness reports a connection error, check [MLX health](http://127.0.0.1:8080/health). If it fails, run the stop command, then start MLX again.
 
 ## One-time setup on a new Mac
 

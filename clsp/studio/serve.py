@@ -7,7 +7,9 @@ Importing this module never starts a server or loads weights.
 
 import argparse
 import os
+import signal
 import socket
+import threading
 
 from clsp.experiment02.design import atomic, check
 
@@ -93,11 +95,20 @@ def check_port(port):
             ) from exc
 
 
+def watch_launcher():
+    """Only the launcher owns the write end, even if its terminal vanishes."""
+    if not os.read(0, 1):
+        os.kill(os.getpid(), signal.SIGTERM)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--managed", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.managed:
+        threading.Thread(target=watch_launcher, daemon=True).start()
     check(1024 <= args.port <= 65535, "Invalid port")
     try:
         check_port(args.port)
